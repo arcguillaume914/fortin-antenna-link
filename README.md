@@ -11,12 +11,7 @@ Documentation of the link between the antenna module and the control box of a Fo
 
 ## Connector pinout
 
-| Wire | Function | Notes |
-|---|---|---|
-| +5 V | Power | Supplied by the box |
-| GND | Ground | |
-| LED | Status LED | 5 V square wave, about 1 Hz |
-| DATA | Receiver output | Read by the box |
+<img width="699" height="491" alt="image" src="https://github.com/user-attachments/assets/6649b6ac-1913-4dd4-a043-8e33c84d5c6d" />
 
 DATA sits at about 2.1 V when high with the box connected, and 0 V when low.
 
@@ -48,7 +43,7 @@ Codes captured from the tested remote (identifier `0x55634`):
 | Command | Action | Code (hex) | Code (decimal) |
 |---|---|---|---|
 | CMD1 | Start | `0x556344` | 5595972 |
-| CMD2 | Kill / stop | `0x556348` | 5595976 |
+| CMD2 | Stop | `0x556348` | 5595976 |
 | CMD3 | Lock | `0x556341` | 5595969 |
 | CMD4 | Unlock | `0x556342` | 5595970 |
 | CMD5 | Trunk | `0x55634C` | 5595980 |
@@ -71,41 +66,14 @@ The radio frequency (433.92 or 315 MHz) is printed on the SAW filter, the small 
 
 ### Wiring
 
-```
-MCU pin ──[ 1 kΩ ]──► box DATA
-MCU GND ────────────► box GND
-```
+<img width="460" height="150" alt="image" src="https://github.com/user-attachments/assets/db1a30e3-a2ac-465b-ba66-cc79e2e21534" />
+
 
 - Disconnect the antenna's DATA wire from the box.
 - Hold the pin low when idle. The box expects a silent line between commands.
 - Use a pin that does not toggle during boot. On ESP32 and ESP8266, GPIO 4, 13 and 14 are safe.
 - The LED wire is 5 V. Do not connect it to a 3.3 V input without a divider.
 - The box's +5 V can power a small board, but not an ESP32 with Wi-Fi active.
-
-### Example with rc-switch
-
-```cpp
-#include <RCSwitch.h>
-RCSwitch tx = RCSwitch();
-
-void setup() {
-  tx.enableTransmit(4);      // pin wired to box DATA
-  tx.setProtocol(1);         // EV1527 / Princeton timing
-  tx.setPulseLength(440);    // T in µs
-  tx.setRepeatTransmit(8);   // frames per command
-}
-
-void loop() {
-  tx.send(5595969, 24);      // CMD3, lock
-  delay(5000);
-  tx.send(5595970, 24);      // CMD4, unlock
-  delay(5000);
-}
-```
-
-Send each command at least 4 or 5 times. The original remote never sends fewer than 8.
-
-The same code drives a 433 or 315 MHz transmitter module if you prefer to send over the air instead of by wire.
 
 ## Security
 
