@@ -11,7 +11,8 @@ Documentation of the link between the antenna module and the control box of a Fo
 
 ## Connector pinout
 
-<img width="699" height="491" alt="image" src="https://github.com/user-attachments/assets/6649b6ac-1913-4dd4-a043-8e33c84d5c6d" />
+<img width="527" height="361" alt="fortinlol" src="https://github.com/user-attachments/assets/5a4e3f83-8c78-4906-bcca-9540b5cf5441" />
+
 
 DATA sits at about 2.1 V when high with the box connected, and 0 V when low.
 
