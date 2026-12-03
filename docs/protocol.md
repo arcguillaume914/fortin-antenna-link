@@ -23,6 +23,8 @@ At the start of a burst the first 50 ms or so is unusable while the AGC settles,
 
 The module's status LED toggles at about 1 Hz and couples into the DATA line, corrupting roughly one frame per second. Frames repeat about 18 times per second, so the corruption is not significant.
 
+The LED pattern depends on the lock state; see [Status LED](../README.md#status-led).
+
 A glitch landing inside the sync gap can split it. A decoder that locks on the first half reads the code shifted right by one bit. Requiring two consecutive matching frames rejects this.
 
 ## Timing

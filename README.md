@@ -53,6 +53,10 @@ CMD5 sets the button bits of both CMD1 and CMD2. Its function on the box has not
 
 Another remote will have a different identifier. The last hex digit for each button stays the same: `4` start, `8` stop, `1` lock, `2` unlock.
 
+## Status LED
+
+The antenna's LED wire (5 V, use a divider before a 3.3 V input) blinks about every 1.3 s when the doors are locked and stays on when they are unlocked.
+
 ## Reading your own codes
 
 Any of these will capture a button press and display the code:
