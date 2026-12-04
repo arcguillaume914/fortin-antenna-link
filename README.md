@@ -55,7 +55,7 @@ Another remote will have a different identifier. The last hex digit for each but
 
 ## Status LED
 
-The antenna's LED wire (5 V, use a divider before a 3.3 V input) blinks about every 1.3 s when the doors are locked and stays on when they are unlocked.
+The antenna's LED wire (5 V, active low: the LED is lit while the line is low; use a divider before a 3.3 V input) flashes briefly about every 1.3 s when the doors are locked and stays off when they are unlocked.
 
 ## Reading your own codes
 
